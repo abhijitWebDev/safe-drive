@@ -5,9 +5,20 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow Safe Drive to access device motion sensors to analyze your driving."
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMotionUsageDescription": "Safe Drive uses motion sensors to detect harsh braking, sharp turns, and phone handling while driving."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +27,16 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.abhijitdev.Safedrive"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0c2fe952-9dd8-41da-9de9-a2f9e3169f62"
+      }
     }
   }
 }
